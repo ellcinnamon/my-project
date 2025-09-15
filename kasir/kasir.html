@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Aplikasi Kasir Sederhana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    input, button {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      box-sizing: border-box;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #4CAF50;
+      color: white;
+    }
+    .total {
+      margin-top: 10px;
+      font-weight: bold;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>KASIR SEDERHANA</h2>
+
+    <input type="text" id="barang" placeholder="Nama Barang">
+    <input type="number" id="harga" placeholder="Harga Barang">
+    <input type="number" id="jumlah" placeholder="Jumlah Barang">
+    <button onclick="tambahBarang()">Tambah ke Struk</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Barang</th>
+          <th>Harga</th>
+          <th>Jumlah</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="tabelKasir"></tbody>
+    </table>
+
+    <p class="total">Total Belanja: Rp <span id="totalBelanja">0</span></p>
+  </div>
+
+  <script>
+    let totalBelanja = 0;
+
+    function tambahBarang() {
+      const barang = document.getElementById("barang").value.trim();
+      const hargaInput = document.getElementById("harga").value;
+      const jumlahInput = document.getElementById("jumlah").value;
+
+      if (barang === "" || hargaInput === "" || jumlahInput === "") {
+        alert("Isi semua data terlebih dahulu!");
+        return;
+      }
+
+      const harga = parseFloat(hargaInput);
+      const jumlah = parseInt(jumlahInput);
+
+      if (isNaN(harga) || isNaN(jumlah) || harga <= 0 || jumlah <= 0) {
+        alert("Harga dan jumlah harus lebih dari 0!");
+        return;
+      }
+
+      const total = harga * jumlah;
+      totalBelanja += total;
+
+      const tabel = document.getElementById("tabelKasir");
+      let row = tabel.insertRow();
+      row.insertCell(0).textContent = barang;
+      row.insertCell(1).textContent = "Rp " + harga.toLocaleString();
+      row.insertCell(2).textContent = jumlah;
+      row.insertCell(3).textContent = "Rp " + total.toLocaleString();
+
+      document.getElementById("totalBelanja").textContent = totalBelanja.toLocaleString();
+
+      document.getElementById("barang").value = "";
+      document.getElementById("harga").value = "";
+      document.getElementById("jumlah").value = "";
+    }
+  </script>
+</body>
+</html>

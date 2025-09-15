@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator JavaScript</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .calculator { border: 1px solid #cccccc; padding: 20px; border-radius: 10px; background: #f9f9f9;  }
+    input, select, button { margin: 5px 0; padding: 8px; width: 100%; box-sizing: border-box;}
+    .result { margin-top: 10px; font-weight: bold; }
+    button { background-color: #007bff; color: #fff; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;}
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Kalkulator Sederhana</h2>
+    <input type="number" id="angka1" placeholder="Angka pertama">
+    <select id="operator">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="*">*</option>
+      <option value="/">/</option>
+      <option value="%">%</option> <!-- ✅ Tambah opsi modulus -->
+    </select>
+    <input type="number" id="angka2" placeholder="Angka kedua">
+    <button onclick="hitung()">Hitung</button>
+    <div class="result" id="hasil"></div>
+  </div>
+  <script>
+    function hitung() {
+      var angka1 = parseFloat(document.getElementById('angka1').value);
+      var angka2 = parseFloat(document.getElementById('angka2').value);
+      var operator = document.getElementById('operator').value;
+      var hasil = 0;
+
+      if (isNaN(angka1) || isNaN(angka2)) {
+        document.getElementById('hasil').innerText = 'Masukkan kedua angka!';
+        return;
+      }
+
+      switch(operator) {
+        case '+':
+          hasil = angka1 + angka2;
+          break;
+        case '-':
+          hasil = angka1 - angka2;
+          break;
+        case '*':
+          hasil = angka1 * angka2;
+          break;
+        case '/':
+          hasil = angka2 !== 0 ? angka1 / angka2 : 'Tidak bisa dibagi nol!';
+          break;
+        case '%': // ✅ Tambah case modulus
+          hasil = angka2 !== 0 ? angka1 % angka2 : 'Tidak bisa modulus dengan nol!';
+          break;
+      }
+      document.getElementById('hasil').innerText = 'Hasil: ' + hasil;
+    }
+  </script>
+</body>
+</html>
